@@ -752,7 +752,13 @@ impl fmt::Debug for ProxyScheme {
     }
 }
 
-type SystemProxyMap = HashMap<String, ProxyScheme>;
+pub type SystemProxyMap = HashMap<String, ProxyScheme>;
+
+/// 获取系统代理配置的公开接口
+/// 返回 HashMap<String, ProxyScheme>，包含系统检测到的代理配置
+pub fn get_system_proxy_map() -> SystemProxyMap {
+    get_sys_proxies(get_from_platform())
+}
 
 #[derive(Clone, Debug)]
 enum Intercept {
